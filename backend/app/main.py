@@ -6,6 +6,8 @@ from app.api.analyze_image import router as analyze_image_router
 from app.api.analyze_video import router as analyze_video_router
 from app.api.analyze_audio import router as analyze_audio_router
 from app.api.analyze_text import router as analyze_text_router
+from app.api.analysis import router as analysis_router
+from app.api.reports import router as reports_router
 
 settings = get_settings()
 
@@ -30,6 +32,8 @@ app.include_router(analyze_image_router)
 app.include_router(analyze_video_router)
 app.include_router(analyze_audio_router)
 app.include_router(analyze_text_router)
+app.include_router(analysis_router)
+app.include_router(reports_router)
 
 
 @app.get("/health", tags=["System"])

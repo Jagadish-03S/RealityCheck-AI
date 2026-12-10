@@ -9,7 +9,9 @@ import ImageAnalysisPage from './pages/ImageAnalysisPage';
 import VideoAnalysisPage from './pages/VideoAnalysisPage';
 import AudioAnalysisPage from './pages/AudioAnalysisPage';
 import TextVerificationPage from './pages/TextVerificationPage';
-import ModulePlaceholderPage from './pages/ModulePlaceholderPage';
+import HistoryPage from './pages/HistoryPage';
+import ReportsPage from './pages/ReportsPage';
+import SettingsPage from './pages/SettingsPage';
 
 export default function App() {
   return (
@@ -29,33 +31,9 @@ export default function App() {
           <Route path="/analyze/video" element={<VideoAnalysisPage />} />
           <Route path="/analyze/audio" element={<AudioAnalysisPage />} />
           <Route path="/analyze/text" element={<TextVerificationPage />} />
-          <Route
-            path="/reports"
-            element={
-              <ModulePlaceholderPage
-                title="Forensic Reports"
-                description="Downloadable PDF forensic reports with SHA-256 hashes and evidence summaries."
-              />
-            }
-          />
-          <Route
-            path="/history"
-            element={
-              <ModulePlaceholderPage
-                title="Analysis History"
-                description="Filterable history of your past media investigations."
-              />
-            }
-          />
-          <Route
-            path="/settings"
-            element={
-              <ModulePlaceholderPage
-                title="Settings"
-                description="Profile, security, and model configuration."
-              />
-            }
-          />
+          <Route path="/reports" element={<ReportsPage />} />
+          <Route path="/history" element={<HistoryPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
