@@ -125,8 +125,36 @@ async def verify_text_claims(text: str) -> Dict[str, Any]:
             "limitations": "Verification could not be completed without live source retrieval.",
         }
 
+    claim_verdicts: List[Dict[str, Any]] = []
+    for claim in claims:
+        matching_sources = [s for s in all_sources if s["claim_text"] == claim]
+        if not matching_sources:
+            status_label = "Not independently verified"
+        else:
+            claim_terms = set(re.findall(r"\b[a-zA-Z0-9]{4,}\b", claim.lower()))
+            snippet_terms = set(
+                re.findall(
+                    r"\b[a-zA-Z0-9]{4,}\b",
+                    " ".join(s["snippet"] for s in matching_sources).lower(),
+                )
+            )
+            overlap = len(claim_terms.intersection(snippet_terms)) / max(len(claim_terms), 1)
+            status_label = (
+                "Supported by retrieved evidence"
+                if overlap >= 0.35
+                else "Insufficient evidence"
+            )
+        claim_verdicts.append(
+            {
+                "claim": claim,
+                "evidence_status": status_label,
+                "source_count": len(matching_sources),
+            }
+        )
+
     return {
         "claims": claims,
+        "claim_verdicts": claim_verdicts,
         "entities": entities,
         "style_indicators": style,
         "verification_status": "completed",

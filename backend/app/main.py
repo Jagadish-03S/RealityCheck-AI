@@ -10,6 +10,7 @@ from app.api.analysis import router as analysis_router
 from app.api.reports import router as reports_router
 from app.api.provenance import router as provenance_router
 from app.api.source import router as source_router
+from app.api.cross_modal import router as cross_modal_router
 
 settings = get_settings()
 
@@ -38,6 +39,7 @@ app.include_router(analysis_router)
 app.include_router(reports_router)
 app.include_router(provenance_router)
 app.include_router(source_router)
+app.include_router(cross_modal_router)
 
 
 @app.get("/health", tags=["System"])

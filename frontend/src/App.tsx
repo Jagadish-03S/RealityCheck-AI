@@ -14,6 +14,7 @@ import ReportsPage from './pages/ReportsPage';
 import SettingsPage from './pages/SettingsPage';
 import ProvenancePage from './pages/ProvenancePage';
 import SourceInvestigationPage from './pages/SourceInvestigationPage';
+import CrossModalPage from './pages/CrossModalPage';
 
 export default function App() {
   return (
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/provenance" element={<ProvenancePage />} />
           <Route path="/source" element={<SourceInvestigationPage />} />
+          <Route path="/cross-modal" element={<CrossModalPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
