@@ -15,6 +15,8 @@ import SettingsPage from './pages/SettingsPage';
 import ProvenancePage from './pages/ProvenancePage';
 import SourceInvestigationPage from './pages/SourceInvestigationPage';
 import CrossModalPage from './pages/CrossModalPage';
+import EvidenceVaultPage from './pages/EvidenceVaultPage';
+import CasesPage from './pages/CasesPage';
 
 export default function App() {
   return (
@@ -40,6 +42,8 @@ export default function App() {
           <Route path="/provenance" element={<ProvenancePage />} />
           <Route path="/source" element={<SourceInvestigationPage />} />
           <Route path="/cross-modal" element={<CrossModalPage />} />
+          <Route path="/vault" element={<EvidenceVaultPage />} />
+          <Route path="/cases" element={<CasesPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
