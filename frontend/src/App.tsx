@@ -7,6 +7,7 @@ import RegisterPage from './pages/RegisterPage';
 import DashboardPage from './pages/DashboardPage';
 import ImageAnalysisPage from './pages/ImageAnalysisPage';
 import VideoAnalysisPage from './pages/VideoAnalysisPage';
+import AudioAnalysisPage from './pages/AudioAnalysisPage';
 import ModulePlaceholderPage from './pages/ModulePlaceholderPage';
 
 export default function App() {
@@ -25,15 +26,7 @@ export default function App() {
             element={<ImageAnalysisPage />}
           />
           <Route path="/analyze/video" element={<VideoAnalysisPage />} />
-          <Route
-            path="/analyze/audio"
-            element={
-              <ModulePlaceholderPage
-                title="Audio Authenticity Analysis"
-                description="Waveform/spectrogram visualization, Librosa features, and synthetic speech detection."
-              />
-            }
-          />
+          <Route path="/analyze/audio" element={<AudioAnalysisPage />} />
           <Route
             path="/analyze/text"
             element={
