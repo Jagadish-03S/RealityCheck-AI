@@ -53,6 +53,20 @@ def analyze_audio_features(audio_path: str) -> Dict[str, Any]:
                 }
             )
 
+    # Energy-based Discontinuity Analysis (detect abrupt RMS jumps)
+    discontinuities: List[Dict[str, float]] = []
+    if len(rms) > 2:
+        rms_diff = np.abs(np.diff(rms))
+        jump_threshold = float(np.mean(rms_diff) + 3.5 * np.std(rms_diff))
+        for idx, d in enumerate(rms_diff):
+            if d > jump_threshold and jump_threshold > 0:
+                discontinuities.append(
+                    {
+                        "timestamp_seconds": round(float((idx + 1) * hop_length / sr), 2),
+                        "energy_delta": round(float(d), 5),
+                    }
+                )
+
     return {
         "duration_seconds": round(duration_seconds, 2),
         "sample_rate": int(sr),
@@ -65,5 +79,6 @@ def analyze_audio_features(audio_path: str) -> Dict[str, Any]:
             "mfcc_means": [round(float(m), 3) for m in np.mean(mfccs, axis=1)],
         },
         "vad_segments": vad_segments[:50],
+        "discontinuities": discontinuities[:30],
         "waveform": waveform_points,
     }

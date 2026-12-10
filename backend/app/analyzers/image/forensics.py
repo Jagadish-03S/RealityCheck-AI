@@ -1,6 +1,7 @@
 import base64
 import io
 from typing import Any, Dict
+import cv2
 import numpy as np
 from PIL import Image, ImageChops, ImageEnhance, ExifTags
 
@@ -114,6 +115,69 @@ def analyze_noise_consistency(image: Image.Image, grid_size: int = 4) -> Dict[st
     }
 
 
+def compute_perceptual_dhash(image: Image.Image, hash_size: int = 8) -> str:
+    """Compute a 64-bit difference hash (dHash) for duplicate/similarity matching."""
+    resized = image.convert("L").resize((hash_size + 1, hash_size), Image.Resampling.LANCZOS)
+    pixels = np.asarray(resized, dtype=np.int16)
+    diff = pixels[:, 1:] > pixels[:, :-1]
+    bits = "".join("1" if b else "0" for b in diff.flatten())
+    return f"{int(bits, 2):016x}"
+
+
+def detect_copy_move_forgery(image_path: str, min_distance_px: float = 40.0) -> Dict[str, Any]:
+    """
+    Exploratory copy-move forgery detection using OpenCV ORB keypoints and self-matching.
+    Flags clusters of similar keypoints separated by > min_distance_px.
+    """
+    img = cv2.imread(image_path, cv2.IMREAD_GRAYSCALE)
+    if img is None:
+        return {"available": False, "reason": "Could not read image for ORB analysis."}
+
+    orb = cv2.ORB_create(nfeatures=1000)
+    keypoints, descriptors = orb.detectAndCompute(img, None)
+    if descriptors is None or len(keypoints) < 10:
+        return {
+            "available": True,
+            "keypoints_found": len(keypoints) if keypoints else 0,
+            "suspicious_matches": 0,
+            "limitation": "Insufficient texture/keypoints for copy-move detection.",
+        }
+
+    bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=False)
+    matches = bf.knnMatch(descriptors, descriptors, k=2)
+
+    suspicious = []
+    for pair in matches:
+        if len(pair) < 2:
+            continue
+        m, n = pair[0], pair[1]
+        # m is self-match (distance 0); inspect n (nearest non-self or second-nearest)
+        if n.queryIdx == n.trainIdx:
+            continue
+        if n.distance < 32:
+            pt1 = keypoints[n.queryIdx].pt
+            pt2 = keypoints[n.trainIdx].pt
+            spatial_dist = float(np.hypot(pt1[0] - pt2[0], pt1[1] - pt2[1]))
+            if spatial_dist >= min_distance_px:
+                suspicious.append(
+                    {
+                        "x1": round(pt1[0], 1),
+                        "y1": round(pt1[1], 1),
+                        "x2": round(pt2[0], 1),
+                        "y2": round(pt2[1], 1),
+                        "descriptor_distance": int(n.distance),
+                    }
+                )
+
+    return {
+        "available": True,
+        "keypoints_found": len(keypoints),
+        "suspicious_matches": len(suspicious),
+        "sample_regions": suspicious[:15],
+        "limitation": "Repeating natural textures (e.g., bricks, foliage, water) can trigger false-positive keypoint matches.",
+    }
+
+
 def run_image_forensics(image_path: str) -> Dict[str, Any]:
     """Run all non-ML forensic checks on an image file."""
     with Image.open(image_path) as img:
@@ -126,10 +190,15 @@ def run_image_forensics(image_path: str) -> Dict[str, Any]:
         exif_data = extract_exif_metadata(img)
         ela_summary = compute_error_level_analysis(img)
         noise_analysis = analyze_noise_consistency(img)
+        perceptual_hash = compute_perceptual_dhash(img)
+
+    copy_move = detect_copy_move_forgery(image_path)
 
     return {
         "dimensions": dimensions,
+        "perceptual_dhash": perceptual_hash,
         "exif_data": exif_data,
         "ela_summary": ela_summary,
         "noise_analysis": noise_analysis,
+        "copy_move_detection": copy_move,
     }
