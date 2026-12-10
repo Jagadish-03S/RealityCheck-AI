@@ -12,6 +12,8 @@ import TextVerificationPage from './pages/TextVerificationPage';
 import HistoryPage from './pages/HistoryPage';
 import ReportsPage from './pages/ReportsPage';
 import SettingsPage from './pages/SettingsPage';
+import ProvenancePage from './pages/ProvenancePage';
+import SourceInvestigationPage from './pages/SourceInvestigationPage';
 
 export default function App() {
   return (
@@ -34,6 +36,8 @@ export default function App() {
           <Route path="/reports" element={<ReportsPage />} />
           <Route path="/history" element={<HistoryPage />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/provenance" element={<ProvenancePage />} />
+          <Route path="/source" element={<SourceInvestigationPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -8,6 +8,8 @@ from app.api.analyze_audio import router as analyze_audio_router
 from app.api.analyze_text import router as analyze_text_router
 from app.api.analysis import router as analysis_router
 from app.api.reports import router as reports_router
+from app.api.provenance import router as provenance_router
+from app.api.source import router as source_router
 
 settings = get_settings()
 
@@ -34,6 +36,8 @@ app.include_router(analyze_audio_router)
 app.include_router(analyze_text_router)
 app.include_router(analysis_router)
 app.include_router(reports_router)
+app.include_router(provenance_router)
+app.include_router(source_router)
 
 
 @app.get("/health", tags=["System"])
