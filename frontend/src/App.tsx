@@ -5,6 +5,7 @@ import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import DashboardPage from './pages/DashboardPage';
+import ImageAnalysisPage from './pages/ImageAnalysisPage';
 import ModulePlaceholderPage from './pages/ModulePlaceholderPage';
 
 export default function App() {
@@ -20,12 +21,7 @@ export default function App() {
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route
             path="/analyze/image"
-            element={
-              <ModulePlaceholderPage
-                title="Image Authenticity Analysis"
-                description="AI-generated image classification, EXIF metadata, Error Level Analysis, and noise consistency."
-              />
-            }
+            element={<ImageAnalysisPage />}
           />
           <Route
             path="/analyze/video"
