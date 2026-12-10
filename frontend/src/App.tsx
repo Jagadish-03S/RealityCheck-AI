@@ -8,6 +8,7 @@ import DashboardPage from './pages/DashboardPage';
 import ImageAnalysisPage from './pages/ImageAnalysisPage';
 import VideoAnalysisPage from './pages/VideoAnalysisPage';
 import AudioAnalysisPage from './pages/AudioAnalysisPage';
+import TextVerificationPage from './pages/TextVerificationPage';
 import ModulePlaceholderPage from './pages/ModulePlaceholderPage';
 
 export default function App() {
@@ -27,15 +28,7 @@ export default function App() {
           />
           <Route path="/analyze/video" element={<VideoAnalysisPage />} />
           <Route path="/analyze/audio" element={<AudioAnalysisPage />} />
-          <Route
-            path="/analyze/text"
-            element={
-              <ModulePlaceholderPage
-                title="Text & News Verification"
-                description="Claim extraction, source retrieval, and contradiction analysis."
-              />
-            }
-          />
+          <Route path="/analyze/text" element={<TextVerificationPage />} />
           <Route
             path="/reports"
             element={
