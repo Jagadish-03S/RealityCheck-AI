@@ -6,6 +6,7 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import DashboardPage from './pages/DashboardPage';
 import ImageAnalysisPage from './pages/ImageAnalysisPage';
+import VideoAnalysisPage from './pages/VideoAnalysisPage';
 import ModulePlaceholderPage from './pages/ModulePlaceholderPage';
 
 export default function App() {
@@ -23,15 +24,7 @@ export default function App() {
             path="/analyze/image"
             element={<ImageAnalysisPage />}
           />
-          <Route
-            path="/analyze/video"
-            element={
-              <ModulePlaceholderPage
-                title="Video Deepfake Analysis"
-                description="FFmpeg frame extraction, face detection, and temporal deepfake analysis."
-              />
-            }
-          />
+          <Route path="/analyze/video" element={<VideoAnalysisPage />} />
           <Route
             path="/analyze/audio"
             element={

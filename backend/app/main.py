@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import get_settings
 from app.api.files import router as files_router
 from app.api.analyze_image import router as analyze_image_router
+from app.api.analyze_video import router as analyze_video_router
 
 settings = get_settings()
 
@@ -24,6 +25,7 @@ app.add_middleware(
 
 app.include_router(files_router)
 app.include_router(analyze_image_router)
+app.include_router(analyze_video_router)
 
 
 @app.get("/health", tags=["System"])
