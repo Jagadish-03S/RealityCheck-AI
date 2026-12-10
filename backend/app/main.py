@@ -13,6 +13,10 @@ from app.api.source import router as source_router
 from app.api.cross_modal import router as cross_modal_router
 from app.api.vault import router as vault_router
 from app.api.cases import router as cases_router
+from app.api.graph import router as graph_router
+from app.api.url_scanner import router as url_scanner_router
+from app.api.assistant import router as assistant_router
+from app.api.intelligence import router as intelligence_router
 
 settings = get_settings()
 
@@ -44,6 +48,10 @@ app.include_router(source_router)
 app.include_router(cross_modal_router)
 app.include_router(vault_router)
 app.include_router(cases_router)
+app.include_router(graph_router)
+app.include_router(url_scanner_router)
+app.include_router(assistant_router)
+app.include_router(intelligence_router)
 
 
 @app.get("/health", tags=["System"])

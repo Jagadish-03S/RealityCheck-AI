@@ -17,6 +17,10 @@ import SourceInvestigationPage from './pages/SourceInvestigationPage';
 import CrossModalPage from './pages/CrossModalPage';
 import EvidenceVaultPage from './pages/EvidenceVaultPage';
 import CasesPage from './pages/CasesPage';
+import EvidenceGraphPage from './pages/EvidenceGraphPage';
+import UrlScannerPage from './pages/UrlScannerPage';
+import AssistantPage from './pages/AssistantPage';
+import IntelligencePage from './pages/IntelligencePage';
 
 export default function App() {
   return (
@@ -44,6 +48,10 @@ export default function App() {
           <Route path="/cross-modal" element={<CrossModalPage />} />
           <Route path="/vault" element={<EvidenceVaultPage />} />
           <Route path="/cases" element={<CasesPage />} />
+          <Route path="/graph" element={<EvidenceGraphPage />} />
+          <Route path="/url-scanner" element={<UrlScannerPage />} />
+          <Route path="/assistant" element={<AssistantPage />} />
+          <Route path="/intelligence" element={<IntelligencePage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
